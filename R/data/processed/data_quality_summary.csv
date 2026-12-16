@@ -1,0 +1,13 @@
+check,rows,action
+Raw rows,686947,none
+Duplicate unique_key,0,removed
+Unparseable created_date,0,removed
+Unparseable closed_date (text present),0,treated as missing
+Days with zero requests,0,none (kept in daily_counts)
+Missing closed_date (still open),3535,excluded from analysis dataset
+Negative time to close,319,excluded
+Borough UNSPECIFIED,2,excluded
+Zero time to close,861,kept; model uses log1p
+Outliers above IQR fence on log1p(hours),800,kept; analysis is on log scale
+Final analysis rows,683091,saved
+Sample rows (cleaned.csv),50000,"random sample, seed 2026"

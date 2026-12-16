@@ -1,0 +1,19 @@
+variable,type,description,origin
+unique_key,text,"NYC 311 request ID (public identifier, not personal data)",source
+created_at,datetime,Date and time the request was created (clock time as published),source
+closed_at,datetime,Date and time the request was closed,source
+created_day,date,Calendar date of created_at,derived
+complaint_type,category,"Problem category, converted to uppercase","source, uppercased"
+status,category,Request status. Do not use as a predictor: it is set at closure,"source, uppercased"
+borough,category,NYC borough,"source, uppercased"
+location_type,category,Type of location of the problem,"source, uppercased"
+open_data_channel_type,category,"How the request was submitted: PHONE, ONLINE or MOBILE","source, uppercased"
+hours_to_close,numeric (hours),"closed_at minus created_at, in hours",derived
+log_hours,numeric,log(1 + hours_to_close); outcome for regression,derived
+closed_within_7d,binary 0/1,"1 if hours_to_close <= 168 (7 days), else 0; classification target",derived
+created_hour,integer 0-23,Hour of day the request was created,derived
+created_weekday,category,Day of week the request was created,derived
+is_weekend,binary 0/1,1 if created on Saturday or Sunday,derived
+created_month,integer 1-12,Month the request was created,derived
+heat_season,binary 0/1,1 if created Oct to May (assumed NYC heat season),derived
+daily_volume,integer,Number of HPD requests created that day; covariate for ANCOVA,derived
